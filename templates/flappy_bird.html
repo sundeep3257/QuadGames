@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Flappy Bird - {{ character }}{% endblock %}
+
+{% block extra_head %}
+<style>
+    :root {
+        --selected-character: '{{ character }}';
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="game-container">
+    <div class="game-hud">
+        <div class="hud-item">
+            <span class="hud-label">Character:</span>
+            <span class="hud-value">{{ character }}</span>
+        </div>
+        <div class="hud-item">
+            <span class="hud-label">Score:</span>
+            <span class="hud-value" id="score">0</span>
+        </div>
+        <button class="restart-button" id="restartBtn">Restart</button>
+    </div>
+
+    <div class="flappy-game-wrapper">
+        <canvas id="gameCanvas"></canvas>
+        <div class="game-overlay" id="gameOverlay">
+            <div class="overlay-content">
+                <h2 id="overlayTitle">Game Over!</h2>
+                <p id="overlayMessage">Final Score: <span id="finalScore">0</span></p>
+                <button class="restart-button" id="overlayRestartBtn">Restart</button>
+                <a href="{{ url_for('index') }}" class="home-button">Home</a>
+            </div>
+        </div>
+        <div class="start-screen" id="startScreen">
+            <div class="start-content">
+                <h2>Flappy Bird</h2>
+                <p>Tap or press Space to flap!</p>
+                <p class="start-hint">Tap to Start</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Pass data to JavaScript
+    window.gameConfig = {
+        character: '{{ character }}',
+        otherCharacters: {{ other_characters | tojson }},
+        allCharacters: {{ all_characters | tojson }},
+        characterImagePath: '{{ url_for("static", filename="graphics/") }}'
+    };
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/flappy_bird.js') }}"></script>
+{% endblock %}

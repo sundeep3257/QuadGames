@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Alien Invaders - {{ character }}{% endblock %}
+
+{% block extra_head %}
+<style>
+    :root {
+        --selected-character: '{{ character }}';
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="game-container">
+    <div class="game-hud">
+        <div class="hud-item">
+            <span class="hud-label">Character:</span>
+            <span class="hud-value">{{ character }}</span>
+        </div>
+        <div class="hud-item">
+            <span class="hud-label">Score:</span>
+            <span class="hud-value" id="score">0</span>
+        </div>
+        <button class="restart-button" id="restartBtn">Restart</button>
+    </div>
+
+    <div class="game-wrapper alien-invaders-wrapper">
+        <canvas id="gameCanvas"></canvas>
+        <div class="game-overlay" id="gameOverlay">
+            <div class="overlay-content">
+                <h2 id="overlayTitle">Game Over!</h2>
+                <p id="overlayMessage">Final Score: <span id="finalScore">0</span></p>
+                <button class="restart-button" id="overlayRestartBtn">Restart</button>
+                <a href="{{ url_for('index') }}" class="home-button">Home</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-controls">
+        <div class="invaders-controls">
+            <div class="movement-controls">
+                <button class="control-btn" id="btnLeft" aria-label="Left">←</button>
+                <button class="control-btn" id="btnRight" aria-label="Right">→</button>
+            </div>
+            <button class="control-btn shoot-btn" id="btnShoot" aria-label="Shoot">🔫</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Pass data to JavaScript
+    window.gameConfig = {
+        character: '{{ character }}',
+        otherCharacters: {{ other_characters | tojson }},
+        allCharacters: {{ all_characters | tojson }},
+        characterImagePath: '{{ url_for("static", filename="graphics/") }}'
+    };
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/alien_invaders.js') }}"></script>
+{% endblock %}

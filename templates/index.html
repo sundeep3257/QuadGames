@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}QuadGames - Home{% endblock %}
+
+{% block content %}
+<div class="container">
+    <header>
+        <h1>QuadGames</h1>
+        <p class="subtitle">Choose your character and game!</p>
+    </header>
+
+    <form id="gameForm" action="{{ url_for('play') }}" method="GET">
+        <section class="selection-section">
+            <h2>Select Character</h2>
+            <div class="character-grid">
+                {% for char in characters %}
+                <label class="character-card">
+                    <input type="radio" name="character" value="{{ char }}" required>
+                    <div class="card-content">
+                        <img src="{{ url_for('static', filename='graphics/' + char + '_head.png') }}" 
+                             alt="{{ char }}" 
+                             class="character-image">
+                        <span class="character-name">{{ char }}</span>
+                    </div>
+                </label>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="selection-section">
+            <h2>Select Minigame</h2>
+            <div class="minigame-grid">
+                <label class="minigame-card enabled">
+                    <input type="radio" name="minigame" value="Snake" checked required>
+                    <div class="card-content">
+                        <span class="minigame-emoji">🐍</span>
+                        <span class="minigame-name">Snake</span>
+                    </div>
+                </label>
+                <label class="minigame-card enabled">
+                    <input type="radio" name="minigame" value="Alien Invaders" required>
+                    <div class="card-content">
+                        <span class="minigame-emoji">👾</span>
+                        <span class="minigame-name">Alien Invaders</span>
+                    </div>
+                </label>
+                <label class="minigame-card enabled">
+                    <input type="radio" name="minigame" value="Whack-an-MSTP" required>
+                    <div class="card-content">
+                        <span class="minigame-emoji">🔨</span>
+                        <span class="minigame-name">Whack-an-MSTP</span>
+                    </div>
+                </label>
+                <label class="minigame-card enabled">
+                    <input type="radio" name="minigame" value="Flappy Bird" required>
+                    <div class="card-content">
+                        <span class="minigame-emoji">🐦</span>
+                        <span class="minigame-name">Flappy Bird</span>
+                    </div>
+                </label>
+            </div>
+        </section>
+
+        <button type="submit" class="play-button">Play!</button>
+    </form>
+</div>
+{% endblock %}
